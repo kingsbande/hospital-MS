@@ -84,11 +84,6 @@ export default function Login({ onLogin }) {
             <ModalActions onCancel={() => {}} submitLabel="Sign in" busyLabel="Signing in…" busy={busy} />
           </div>
         </form>
-        <div className="demo-box">
-          <h3>Signing in</h3>
-          <p>Hospital staff sign in with the email and password from their hospital administrator.</p>
-          <p>The super admin signs in to create hospitals and hospital administrators.</p>
-        </div>
       </div>
     </div>
   );
