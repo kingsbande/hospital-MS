@@ -147,6 +147,10 @@ router.post('/auth/login', async (req, res) => {
   const email = S(req.body?.email, 200).toLowerCase();
   const password = String(req.body?.password ?? '');
 
+  if (!email) bad('Email is required.');
+  if (!EMAIL_RE.test(email)) bad('Enter a valid email address.');
+  if (!password) bad('Password is required.');
+
   const { data: user, error } = await supabase
     .from('users')
     .select('*, hospital:hospitals!users_hospital_id_fkey(id, name, code, active)')
@@ -156,9 +160,8 @@ router.post('/auth/login', async (req, res) => {
     logDbError('login', error);
     throw new HttpError(500, 'Database error. Try again.');
   }
-  if (!user || !verifyPassword(password, user.password_hash)) {
-    throw new HttpError(401, 'Invalid email or password.');
-  }
+  if (!user) throw new HttpError(401, 'No account was found with that email.');
+  if (!verifyPassword(password, user.password_hash)) throw new HttpError(401, 'The password is incorrect.');
   if (!user.active) throw new HttpError(403, 'This account is not active. Contact your administrator.');
   if (user.role !== 'super_admin' && (!user.hospital || !user.hospital.active)) {
     throw new HttpError(403, `The hospital account${user.hospital ? ` for ${user.hospital.name}` : ''} is not active. Contact the super admin.`);
