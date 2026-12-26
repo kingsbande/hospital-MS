@@ -1,7 +1,7 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import './env.js';
 import './supabase.js';
 import apiRouter from './routes.js';
@@ -34,7 +34,12 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error: status >= 500 ? 'Server error. Try again.' : err.message });
 });
 
-const PORT = Number(process.env.PORT) || 3001;
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`CareLine HMS is running at http://127.0.0.1:${PORT} (database: Supabase)`);
-});
+const isMainModule = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isMainModule) {
+  const PORT = Number(process.env.PORT) || 3001;
+  app.listen(PORT, '127.0.0.1', () => {
+    console.log(`CareLine HMS is running at http://127.0.0.1:${PORT} (database: Supabase)`);
+  });
+}
+
+export default app;

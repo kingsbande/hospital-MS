@@ -26,6 +26,8 @@ Every hospital staff account belongs to exactly one hospital. The server adds th
 | 6. Dashboard | Key numbers, today's schedule, recent patients |
 | 7. Multi-tenant | Supabase database, hospitals, super admin dashboard, hospital scoping |
 
+For the proposed production-oriented scope for an initial multi-hospital release, see [Strong First Phase](docs/strong-first-phase.md).
+
 ## First-time setup (Supabase)
 
 1. Create a project at https://supabase.com/dashboard.
